@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Q — Reconstructive Plastic, Hand & Peripheral Nerve Surgery</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --bg: #f8f8f6;
+      --surface: #ffffff;
+      --border: #e4e4e0;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --accent: #1d4ed8;
+      --accent-light: #eff6ff;
+      --font: 'Georgia', 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-brand {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px 72px;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: normal;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 72px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    section:nth-child(even) { background: var(--surface); }
+
+    .section-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 32px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .avatar-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 2px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .aside-block h4 {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .aside-block p, .aside-block li {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .aside-block ul { list-style: none; }
+    .aside-block ul li::before { content: "·  "; color: var(--accent); }
+    .about-body p {
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    /* ── Publications ── */
+    .pub-list { display: flex; flex-direction: column; gap: 20px; }
+    .pub-item {
+      padding: 20px 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .pub-year {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pub-title {
+      font-size: 17px;
+      font-weight: normal;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .pub-meta {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pub-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .pub-link:hover { text-decoration: underline; }
+
+    /* ── Projects ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .project-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 16px rgba(29,78,216,0.07);
+    }
+    .project-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+    .project-card h3 {
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .project-tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      display: inline-block;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .project-link {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .contact-info h3 {
+      font-size: 20px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+    .contact-info p {
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      transition: border-color .15s;
+    }
+    .contact-link:hover { border-color: #93c5fd; color: var(--accent); }
+    .contact-link-icon { font-size: 18px; flex-shrink: 0; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .btn-primary {
+      align-self: flex-start;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    footer p {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">Dr. Q</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Surgeon · Researcher · Innovator</p>
+    <h1>Dr. Q</h1>
+    <p class="hero-sub">
+      Specializing in reconstructive plastic, hand, and peripheral nerve surgery —
+      with a focus on outcomes research, surgical innovation, and patient-centered care.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Reconstructive Surgery</span>
+      <span class="badge">Hand Surgery</span>
+      <span class="badge">Peripheral Nerve</span>
+      <span class="badge">Outcomes Research</span>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Background & Training</h2>
+    <div class="about-grid">
+      <div class="about-aside">
+        <div class="avatar-placeholder">👨‍⚕️</div>
+        <div class="aside-block">
+          <h4>Specialty</h4>
+          <ul>
+            <li>Reconstructive Plastic Surgery</li>
+            <li>Hand Surgery</li>
+            <li>Peripheral Nerve Surgery</li>
+          </ul>
+        </div>
+        <div class="aside-block">
+          <h4>Affiliation</h4>
+          <p>[Institution / Hospital Name]</p>
+        </div>
+        <div class="aside-block">
+          <h4>Location</h4>
+          <p>[City, State]</p>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>
+          Dr. Q is a board-certified surgeon specializing in reconstructive plastic,
+          hand, and peripheral nerve surgery. With a commitment to restoring form and
+          function, Dr. Q treats a wide range of conditions from complex traumatic
+          injuries to congenital differences and nerve disorders.
+        </p>
+        <p>
+          Beyond clinical practice, Dr. Q is an active researcher with interests in
+          surgical outcomes, health policy, and data-driven approaches to improving
+          patient care. This includes work analyzing federal Independent Dispute
+          Resolution (IDR) data to understand reimbursement patterns across surgical
+          specialties.
+        </p>
+        <p>
+          [Add your personal background, training institutions, fellowships, and
+          any additional details you'd like to share here.]
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section id="publications">
+  <div class="section-inner">
+    <p class="section-label">Publications</p>
+    <h2 class="section-title">Research & Writing</h2>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <p class="pub-year">2025</p>
+        <h3 class="pub-title">[Publication Title One]</h3>
+        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
+        <a class="pub-link" href="#">→ View publication</a>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-year">2024</p>
+        <h3 class="pub-title">[Publication Title Two]</h3>
+        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
+        <a class="pub-link" href="#">→ View publication</a>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-year">2023</p>
+        <h3 class="pub-title">[Publication Title Three]</h3>
+        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
+        <a class="pub-link" href="#">→ View publication</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Projects</p>
+    <h2 class="section-title">Work & Initiatives</h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <h3>IDR Analytics</h3>
+        <p>
+          Analysis of Federal Independent Dispute Resolution (IDR) payment data
+          for plastic, nerve, and hand surgery — surfacing reimbursement trends
+          across 41,000+ specialty line items.
+        </p>
+        <span class="project-tag">Data</span>
+        <span class="project-tag">Health Policy</span>
+        <a class="project-link" href="https://csqiu.github.io/idr-analytics">→ View dashboard</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🖐️</div>
+        <h3>[Project Two]</h3>
+        <p>
+          [Describe a clinical initiative, research project, or surgical technique
+          development you've been involved with.]
+        </p>
+        <span class="project-tag">Clinical</span>
+        <a class="project-link" href="#">→ Learn more</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🧠</div>
+        <h3>[Project Three]</h3>
+        <p>
+          [Describe another project — a teaching program, quality improvement
+          initiative, or technology you've developed or contributed to.]
+        </p>
+        <span class="project-tag">Education</span>
+        <a class="project-link" href="#">→ Learn more</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's connect</h3>
+        <p>
+          For clinical inquiries, research collaborations, speaking engagements,
+          or media requests, please reach out through one of the channels below.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:your@email.com">
+            <span class="contact-link-icon">✉️</span>
+            <span>your@email.com</span>
+          </a>
+          <a class="contact-link" href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">
+            <span class="contact-link-icon">🔗</span>
+            <span>LinkedIn</span>
+          </a>
+          <a class="contact-link" href="https://twitter.com/yourhandle" target="_blank" rel="noopener">
+            <span class="contact-link-icon">𝕏</span>
+            <span>@yourhandle</span>
+          </a>
+          <a class="contact-link" href="https://scholar.google.com" target="_blank" rel="noopener">
+            <span class="contact-link-icon">🎓</span>
+            <span>Google Scholar</span>
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="your@email.com" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="How can I help?" required></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dr. Q · Reconstructive Plastic, Hand & Peripheral Nerve Surgery</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Sent ✓';
+    btn.disabled = true;
+    btn.style.background = '#16a34a';
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = 'Send message';
+      btn.disabled = false;
+      btn.style.background = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
