@@ -3,459 +3,556 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Q — Reconstructive Plastic, Hand & Peripheral Nerve Surgery</title>
+  <title>Cecil Qiu, MD — Reconstructive Plastic, Hand & Peripheral Nerve Surgery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --white: #ffffff;
-      --bg: #f8f8f6;
-      --surface: #ffffff;
-      --border: #e4e4e0;
-      --text: #1a1a1a;
-      --muted: #6b7280;
-      --accent: #1d4ed8;
-      --accent-light: #eff6ff;
-      --font: 'Georgia', 'Times New Roman', serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --cream: #f7f4ef;
+      --ivory: #faf8f4;
+      --ink: #1c1c1a;
+      --ink-soft: #3d3d39;
+      --muted: #8a8880;
+      --rule: #d8d4cc;
+      --serif: 'Cormorant Garamond', 'Georgia', serif;
+      --sans: 'Jost', 'Helvetica Neue', sans-serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 16px;
-      line-height: 1.7;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Nav ── */
+    /* Nav */
     nav {
-      position: sticky;
-      top: 0;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-    }
-    .nav-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 48px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
+    }
+    nav.scrolled {
+      background: rgba(250,248,244,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
     }
     .nav-brand {
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
       text-decoration: none;
     }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
     .nav-links a {
       font-family: var(--sans);
-      font-size: 13px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
       text-decoration: none;
-      transition: color .15s;
+      transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--ink); }
 
-    /* ── Hero ── */
+    /* Hero */
     .hero {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 80px 24px 72px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
     }
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
+    .hero-left {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 64px;
+      position: relative;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 1px; height: 100%;
+      background: var(--rule);
     }
     .hero-eyebrow {
       font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .1em;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: normal;
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-      margin-bottom: 20px;
-    }
-    .hero-sub {
-      font-family: var(--sans);
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 560px;
-      line-height: 1.6;
-      margin-bottom: 32px;
-    }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .badge {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: var(--accent-light);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-    }
-
-    /* ── Sections ── */
-    section {
-      padding: 72px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    section:last-of-type { border-bottom: none; }
-    section:nth-child(even) { background: var(--surface); }
-
-    .section-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .section-label {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .section-title {
-      font-size: 28px;
-      font-weight: normal;
-      margin-bottom: 32px;
-      letter-spacing: -0.2px;
-    }
-
-    /* ── About ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 48px;
-      align-items: start;
-    }
-    .about-aside {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .avatar-placeholder {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      border: 2px solid #bfdbfe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-    }
-    .aside-block h4 {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .aside-block p, .aside-block li {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--text);
-    }
-    .aside-block ul { list-style: none; }
-    .aside-block ul li::before { content: "·  "; color: var(--accent); }
-    .about-body p {
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-    .about-body p:last-child { margin-bottom: 0; }
-
-    /* ── Publications ── */
-    .pub-list { display: flex; flex-direction: column; gap: 20px; }
-    .pub-item {
-      padding: 20px 24px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    .pub-year {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .pub-title {
-      font-size: 17px;
-      font-weight: normal;
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-    .pub-meta {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .pub-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .pub-link:hover { text-decoration: underline; }
-
-    /* ── Projects ── */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .project-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      transition: border-color .15s, box-shadow .15s;
-    }
-    .project-card:hover {
-      border-color: #93c5fd;
-      box-shadow: 0 4px 16px rgba(29,78,216,0.07);
-    }
-    .project-icon {
-      font-size: 28px;
-      margin-bottom: 14px;
-    }
-    .project-card h3 {
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 8px;
-    }
-    .project-card p {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-    .project-tag {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--accent-light);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-      display: inline-block;
-      margin-right: 4px;
-      margin-bottom: 4px;
-    }
-    .project-link {
-      display: block;
-      margin-top: 14px;
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .project-link:hover { text-decoration: underline; }
-
-    /* ── Contact ── */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-    .contact-info h3 {
-      font-size: 20px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
-    .contact-info p {
-      font-family: var(--sans);
-      font-size: 14px;
       color: var(--muted);
       margin-bottom: 28px;
     }
-    .contact-links { display: flex; flex-direction: column; gap: 12px; }
-    .contact-link {
-      display: flex;
+    .hero h1 {
+      font-size: clamp(36px, 4.5vw, 62px);
+      white-space: nowrap;
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+    .hero h1 em { font-style: italic; font-weight: 300; }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 340px;
+      margin-bottom: 48px;
+    }
+    .hero-cta {
+      display: inline-flex;
       align-items: center;
       gap: 12px;
       font-family: var(--sans);
-      font-size: 14px;
-      color: var(--text);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
       text-decoration: none;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      transition: border-color .15s;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: opacity 0.2s;
     }
-    .contact-link:hover { border-color: #93c5fd; color: var(--accent); }
-    .contact-link-icon { font-size: 18px; flex-shrink: 0; }
-    .contact-form { display: flex; flex-direction: column; gap: 14px; }
-    .contact-form label {
-      font-family: var(--sans);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 4px;
+    .hero-cta:hover { opacity: 0.6; }
+    .hero-right {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
     }
-    .contact-form input,
-    .contact-form textarea {
+    .hero-right-content {
+      padding: 80px 64px;
       width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: var(--sans);
-      font-size: 14px;
-      color: var(--text);
-      background: var(--white);
-      outline: none;
-      transition: border-color .15s;
     }
-    .contact-form input:focus,
-    .contact-form textarea:focus { border-color: var(--accent); }
-    .contact-form textarea { resize: vertical; min-height: 110px; }
-    .btn-primary {
-      align-self: flex-start;
-      padding: 10px 24px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity .15s;
+    .hero-stat {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 0;
     }
-    .btn-primary:hover { opacity: 0.88; }
+    .hero-stat:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .hero-stat-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
 
-    /* ── Footer ── */
+    /* Sections */
+    section { padding: 120px 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 64px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 72px;
+    }
+    .section-num {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .section-rule { flex: 1; height: 1px; background: var(--rule); }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; }
+
+    /* About */
+    #about { background: var(--ivory); }
+    .about-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-body p {
+      font-size: 19px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .aside-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .aside-item:first-child { border-top: 1px solid var(--rule); }
+    .aside-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .aside-value {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Publications */
+    #publications { background: var(--cream); }
+    .pub-list { display: flex; flex-direction: column; }
+    .pub-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 32px;
+      align-items: baseline;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+    .pub-item:first-child { border-top: 1px solid var(--rule); }
+    .pub-item:hover { opacity: 0.65; }
+    .pub-year {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .pub-title {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .pub-meta {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .pub-arrow {
+      font-size: 18px;
+      color: var(--rule);
+      transition: color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .pub-item:hover .pub-arrow { color: var(--ink); transform: translateX(4px); }
+
+    /* Projects */
+    #projects { background: var(--ivory); }
+    .project-list { display: flex; flex-direction: column; }
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--rule);
+      padding: 56px 0;
+      gap: 64px;
+      align-items: start;
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+    .project-item:last-child { border-bottom: 1px solid var(--rule); }
+    .project-item:hover { opacity: 0.65; }
+    .project-index {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .project-name {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+    }
+    .project-name em { font-style: italic; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .project-tag {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 4px 10px;
+    }
+    .project-right { padding-top: 8px; }
+    .project-desc {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink-soft);
+    }
+    .project-link-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+    }
+
+    /* Contact */
+    #contact { background: var(--ink); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-intro {
+      font-size: 26px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.65);
+      font-style: italic;
+      margin-bottom: 48px;
+    }
+    .contact-links { display: flex; flex-direction: column; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .contact-link:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+    .contact-link:hover { opacity: 0.55; }
+    .contact-link-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .contact-link-value {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+    }
+    .contact-form { display: flex; flex-direction: column; }
+    .form-field { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 20px 0; }
+    .form-field:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+    .form-field label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 8px;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      resize: none;
+    }
+    .form-field textarea { min-height: 80px; }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(255,255,255,0.18); }
+    .btn-submit {
+      margin-top: 40px;
+      align-self: flex-start;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.55; }
+
+    /* Footer */
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 28px 24px;
-      text-align: center;
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     footer p {
       font-family: var(--sans);
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.22);
     }
 
-    /* ── Responsive ── */
-    @media (max-width: 640px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 32px 64px; }
+      .container { padding: 0 32px; }
+      .about-layout { grid-template-columns: 1fr; gap: 48px; }
+      .pub-item { grid-template-columns: 60px 1fr; }
+      .pub-arrow { display: none; }
+      .project-item { grid-template-columns: 1fr; gap: 24px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 56px; }
+      footer { padding: 24px 32px; flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a class="nav-brand" href="#">Dr. Q</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
+<nav id="main-nav">
+  <a class="nav-brand" href="#">Cecil Qiu, MD</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
 <!-- Hero -->
 <div class="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow">Surgeon · Researcher · Innovator</p>
-    <h1>Dr. Q</h1>
+  <div class="hero-left">
+    <h1>Cecil Qiu, <em>MD</em></h1>
     <p class="hero-sub">
-      Specializing in reconstructive plastic, hand, and peripheral nerve surgery —
-      with a focus on outcomes research, surgical innovation, and patient-centered care.
+      Reconstructive plastic, hand, and peripheral nerve surgery.
     </p>
-    <div class="hero-badges">
-      <span class="badge">Reconstructive Surgery</span>
-      <span class="badge">Hand Surgery</span>
-      <span class="badge">Peripheral Nerve</span>
-      <span class="badge">Outcomes Research</span>
+    <a class="hero-cta" href="#about">Learn more &nbsp;→</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-content">
+      <div class="hero-stat">
+        <div class="hero-stat-num">Curtis</div>
+        <div class="hero-stat-label">National Hand Center — Incoming Fellow</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Hopkins</div>
+        <div class="hero-stat-label">Johns Hopkins — Chief Resident</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">41k+</div>
+        <div class="hero-stat-label">Specialty Line Items Analyzed</div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- About -->
 <section id="about">
-  <div class="section-inner">
-    <p class="section-label">About</p>
-    <h2 class="section-title">Background & Training</h2>
-    <div class="about-grid">
-      <div class="about-aside">
-        <div class="avatar-placeholder">👨‍⚕️</div>
-        <div class="aside-block">
-          <h4>Specialty</h4>
-          <ul>
-            <li>Reconstructive Plastic Surgery</li>
-            <li>Hand Surgery</li>
-            <li>Peripheral Nerve Surgery</li>
-          </ul>
-        </div>
-        <div class="aside-block">
-          <h4>Affiliation</h4>
-          <p>[Institution / Hospital Name]</p>
-        </div>
-        <div class="aside-block">
-          <h4>Location</h4>
-          <p>[City, State]</p>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="about-layout reveal">
+      <div>
+        <h2 class="section-title" style="margin-bottom: 48px;">Background<br>&amp; <em>Training</em></h2>
+        <div class="about-body">
+          <p>
+            I am a reconstructive plastic, hand, and peripheral nerve surgeon. My work centers on helping patients reclaim their lives after traumatic injury, cancer, and complex conditions that affect how they move, feel, and see themselves. That means surgery done carefully and precisely, with an honest eye for aesthetic outcomes and a genuine interest in what matters most to each person I operate on. I try to make decisions collaboratively, explain things plainly, and be transparent about tradeoffs.
+          </p>
+          <p>
+            I completed my plastic surgery residency at Johns Hopkins and the R Adams Cowley Shock Trauma Center at the University of Maryland. I was the first resident in the program's history to be offered early graduation and was promoted to the faculty during my chief year. I then pursued subspecialty training in hand surgery and upper extremity reconstruction at the Curtis National Hand Center, one of the premier hand programs in the world.
+          </p>
+          <p>
+            Before medicine, I studied pure mathematics and spent several years as a business analyst at Bain & Company. Those years taught me how to think carefully about hard problems with incomplete information, something that turns out to be useful every day in the operating room and in the clinic.
+          </p>
+          <p>
+            Surgery is a career of continuous learning. This site is where I publish ideas, share projects, and think out loud. If anything here resonates, or if you just want to talk, I'm always happy to connect.
+          </p>
         </div>
       </div>
-      <div class="about-body">
-        <p>
-          Dr. Q is a board-certified surgeon specializing in reconstructive plastic,
-          hand, and peripheral nerve surgery. With a commitment to restoring form and
-          function, Dr. Q treats a wide range of conditions from complex traumatic
-          injuries to congenital differences and nerve disorders.
-        </p>
-        <p>
-          Beyond clinical practice, Dr. Q is an active researcher with interests in
-          surgical outcomes, health policy, and data-driven approaches to improving
-          patient care. This includes work analyzing federal Independent Dispute
-          Resolution (IDR) data to understand reimbursement patterns across surgical
-          specialties.
-        </p>
-        <p>
-          [Add your personal background, training institutions, fellowships, and
-          any additional details you'd like to share here.]
-        </p>
+      <div>
+        <div class="aside-item">
+          <div class="aside-label">Clinical Interests</div>
+          <div class="aside-value">General Reconstructive Plastic Surgery<br>Orthopedic Hand Surgery<br>Peripheral Nerve Surgery<br>Aesthetic Surgery of the Face and Body</div>
+        </div>
+        <div class="aside-item">
+          <div class="aside-label">Current Role</div>
+          <div class="aside-value">Chief Resident<br>Johns Hopkins</div>
+        </div>
+        <div class="aside-item">
+          <div class="aside-label">Incoming Fellowship</div>
+          <div class="aside-value">Curtis National Hand Center</div>
+        </div>
+        <div class="aside-item">
+          <div class="aside-label">Location</div>
+          <div class="aside-value">Baltimore, MD</div>
+        </div>
       </div>
     </div>
   </div>
@@ -463,31 +560,330 @@
 
 <!-- Publications -->
 <section id="publications">
-  <div class="section-inner">
-    <p class="section-label">Publications</p>
-    <h2 class="section-title">Research & Writing</h2>
-    <div class="pub-list">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2 class="section-title reveal" style="margin-bottom: 56px;">Research &amp; <em>Writing</em></h2>
+    <div class="pub-list reveal">
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/40057875/" target="_blank" rel="noopener">
+        <span class="pub-year">2025</span>
+        <div>
+          <div class="pub-title">Prophylactic Antibiotics for Uncomplicated Upper Extremity Lacerations: A Retrospective Cohort Study of Private Insurance Claims</div>
+          <div class="pub-meta">Qiu C, Yohe G, Schaefer E, Zhang G, Aliu O, Giladi AM · <em>J Hand Surg Am</em></div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/40216514/" target="_blank" rel="noopener">
+        <span class="pub-year">2025</span>
+        <div>
+          <div class="pub-title">Teaching Basic Surgical Technique: Addressing Pitfalls and Challenges of Surgical Training in the Modern World</div>
+          <div class="pub-meta">Qiu C, Hetzler P, Katz R · <em>Hand Clinics</em> 41(2):231–237</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/39066763/" target="_blank" rel="noopener">
+        <span class="pub-year">2024</span>
+        <div>
+          <div class="pub-title">Upper-Extremity Nerve Transfers for Sensation: A Systematic Review</div>
+          <div class="pub-meta">Orlando NA, Qiu CS, Rowley EK, et al. · <em>J Hand Surg Am</em></div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
 
       <div class="pub-item">
-        <p class="pub-year">2025</p>
-        <h3 class="pub-title">[Publication Title One]</h3>
-        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
-        <a class="pub-link" href="#">→ View publication</a>
+        <span class="pub-year">2024</span>
+        <div>
+          <div class="pub-title">Supinator to Anterior Interosseous Nerve Transfer to Restore Finger Flexion in Spinal Cord and Peripheral Nerve Injury</div>
+          <div class="pub-meta">Orlando NA, Long Azad C, Qiu CS, et al. · <em>J Hand Surg Am</em> (In Press)</div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/38315230/" target="_blank" rel="noopener">
+        <span class="pub-year">2024</span>
+        <div>
+          <div class="pub-title">The Pendulum Movement of Orbital Fat and Retro-Orbicularis Oculi Fat: A New Strategy for Correction of Sunken Eyelid Deformity in Revision Upper Blepharoplasty for Asian Patients</div>
+          <div class="pub-meta">Wang X, Li R, Qiu CS, et al. · <em>Aesthetic Plast Surg</em> 48(6):1104–1110</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2023</span>
+        <div>
+          <div class="pub-title">Google Trends Analysis of Peripheral Nerve Disease and Surgery</div>
+          <div class="pub-meta">Orlando NA, Qiu CS, ElNemer W, Tuffaha SH · <em>World Neurosurgery</em> (In Press)</div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/36463007/" target="_blank" rel="noopener">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">USMLE Step 1 Pass/Fail is Here: Are Plastic Surgery Applicants Really Better Off?</div>
+          <div class="pub-meta">Girard AO, Khoo KH, Lopez CD, Qiu C, et al. · <em>J Surg Educ</em> 80(3):448–456</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/36307287/" target="_blank" rel="noopener">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">A History of Anatomical Eponyms of the Ulnar Nerve</div>
+          <div class="pub-meta">Bi AS, Qiu CS, Dellon AL, Rettig ME · <em>J Hand Surg Am</em></div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/35983544/" target="_blank" rel="noopener">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">A Systematic Review of Muscle Synergies during a Walking Gait to Define Optimal Donor-Recipient Pairings for Lower Extremity Functional Reconstruction</div>
+          <div class="pub-meta">Magrath WJ, Qiu CS, Hanwright PJ, et al. · <em>Plast Reconstr Surg Glob Open</em> 10(8):e4438</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">Is Antibiotic Prophylaxis Necessary in Small (≤20% TBSA) Burn Excisions? A Retrospective Study</div>
+          <div class="pub-meta">Puthumana JS, Khan IF, Tiongco RP, Qiu CS, et al. · <em>Plast Reconstr Surg Glob Open</em></div>
+        </div>
       </div>
 
       <div class="pub-item">
-        <p class="pub-year">2024</p>
-        <h3 class="pub-title">[Publication Title Two]</h3>
-        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
-        <a class="pub-link" href="#">→ View publication</a>
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">The Eponymous History of the Ulnar Nerve Physical Examination</div>
+          <div class="pub-meta">Bi AS, Qiu CS, Dellon AL, Rettig ME · <em>J Hand Surg Eur Vol</em></div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="http://dx.doi.org/10.20517/2347-9264.2021.126" target="_blank" rel="noopener">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">Functional Reconstruction of Lower Extremity Nerve Injuries</div>
+          <div class="pub-meta">Qiu CS, Hanwright PJ, Khavanin N, Tuffaha SH · <em>Plast Aesthet Res</em> 9:19</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">Computer-aided Planning and Execution in Facial Gender Surgery: Approaches, Concepts, and Implementation</div>
+          <div class="pub-meta">Louis M, Qiu CS, Travieso R, et al. · <em>Plast Reconstr Surg Glob Open</em> 10(5):e4330</div>
+        </div>
       </div>
 
       <div class="pub-item">
-        <p class="pub-year">2023</p>
-        <h3 class="pub-title">[Publication Title Three]</h3>
-        <p class="pub-meta">[Co-authors] · <em>[Journal Name]</em> · Vol. X, No. X</p>
-        <a class="pub-link" href="#">→ View publication</a>
+        <span class="pub-year">2022</span>
+        <div>
+          <div class="pub-title">Early Clinical Outcomes of Polydioxanone Mesh for Prepectoral Prosthetic Breast Reconstruction</div>
+          <div class="pub-meta">Qiu CS, Seth AK · <em>Plast Reconstr Surg Glob Open</em> 10(1):e4082</div>
+        </div>
       </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/34602379/" target="_blank" rel="noopener">
+        <span class="pub-year">2021</span>
+        <div>
+          <div class="pub-title">US Medical Student Perspectives on the Impact of a Pass/Fail USMLE Step 1</div>
+          <div class="pub-meta">Girard AO, Qiu C, Lake IV, et al. · <em>J Surg Educ</em> 79(2):397–408</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2021</span>
+        <div>
+          <div class="pub-title">Surprise Out-of-Network Bills for Hand and Upper Extremity Trauma Patients</div>
+          <div class="pub-meta">Long C, Zhang G, Sanghavi K, Qiu C, et al. · <em>J Hand Surg Am</em></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2021</span>
+        <div>
+          <div class="pub-title">Augmented Reality Assisted Orbital Floor Reconstruction</div>
+          <div class="pub-meta">Liu Y, Azimi E, Dave N, Qiu C, et al. · <em>IEEE</em></div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/33882630/" target="_blank" rel="noopener">
+        <span class="pub-year">2021</span>
+        <div>
+          <div class="pub-title">Orf</div>
+          <div class="pub-meta">Qiu CS, Yanes AF · <em>N Engl J Med</em> 384(16):1552</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2021</span>
+        <div>
+          <div class="pub-title">Judging an Expander by its Cover: A Propensity Matched Analysis of the Impact of Tissue Expander Surface Texture on First Stage Breast Reconstruction Outcomes</div>
+          <div class="pub-meta">Chiu WK, Fracol M, Feld LN, Qiu CS, Kim JYS · <em>Plast Reconstr Surg</em> 147(1):1e–6e</div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/33097453/" target="_blank" rel="noopener">
+        <span class="pub-year">2020</span>
+        <div>
+          <div class="pub-title">Plastic Surgery Subinternships: Current Perspectives and Future Considerations</div>
+          <div class="pub-meta">Qiu C, Girard A, Lopez CD, Yang R · <em>J Surg Educ</em> 78(3):733–736</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2020</span>
+        <div>
+          <div class="pub-title">Targeted Muscle Reinnervation Improves Residual Limb Pain, Phantom Limb Pain, and Limb Function: A Prospective Study of 33 Major Limb Amputees</div>
+          <div class="pub-meta">Mioton LM, Dumanian GA, Shah N, Qiu CS, et al. · <em>Clin Orthop Relat Res</em> 478(9):2161–2167</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2020</span>
+        <div>
+          <div class="pub-title">Lateral and Inferior Implant Malposition in Prosthetic Breast Reconstruction: Incidence and Risk Factors</div>
+          <div class="pub-meta">Fracol M, Qiu CS, Chiu WK, et al. · <em>Plast Reconstr Surg Glob Open</em> 8(5):e2752</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2020</span>
+        <div>
+          <div class="pub-title">How to Do Less Harm: Teach Residents the Cost of Doing Business</div>
+          <div class="pub-meta">Qiu C · <em>General Surgery News</em> (Essay contest grand prize winner)</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2020</span>
+        <div>
+          <div class="pub-title">The Relationship Between Animation Deformity and Patient-Reported Outcomes: Application of the BREAST-Q to a Quantitative Stratification of Animation Severity</div>
+          <div class="pub-meta">Fracol M, Qiu CS, Chiu MW, et al. · <em>Plast Reconstr Surg</em> 145(1):11–17</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">A Comparison of Fat Graft Processing Techniques: Outcomes of 1158 Cases in Prosthetic Breast Reconstruction</div>
+          <div class="pub-meta">Chiu WK, Fracol ME, Feld LN, Qiu CS, Kim JYS · <em>Plast Reconstr Surg Glob Open</em></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">Correction of Implant Malposition in Breast Reconstruction: Risk Factors and Outcomes</div>
+          <div class="pub-meta">Fracol M, Chiu WK, Qiu CS, et al. · <em>Plast Reconstr Surg Glob Open</em> 7(8 Suppl):19–20</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">Reply: A Quantitative Analysis of Online Plastic Surgeon Reviews for Abdominoplasty</div>
+          <div class="pub-meta">Qiu CS, Hockney SM, Turin SY, et al. · <em>Plast Reconstr Surg</em> 144(6):1111e–1112e</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">A Quantitative Analysis of Animation Deformity in Prosthetic Breast Reconstruction</div>
+          <div class="pub-meta">Kim JYS, Qiu CS, Chiu WK, et al. · <em>Plast Reconstr Surg</em> 144(2):291–301</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">Prophylactic Use of Buccal Fat Flaps to Improve Oral Mucosal Healing following Furlow Palatoplasty</div>
+          <div class="pub-meta">Qiu CS, Fracol ME, Bae H, Gosain AK · <em>Plast Reconstr Surg</em> 143(4):1179–1183</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">Myotomy-Capsulotomy With Intramuscular Fat Grafting: A Novel Technique for Secondary Treatment of Prepectoral Upper Pole Defects in Breast Reconstruction</div>
+          <div class="pub-meta">Fracol M, Qiu CS, Feld LN, et al. · <em>Aesthet Surg J</em> 39(4):454–459</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">Intraoperative Perfusion Assessment in Mastectomy Skin Flaps: How Close are We to Preventing Complications?</div>
+          <div class="pub-meta">Khavanin N, Qiu C, Darrach H, et al. · <em>J Reconstr Microsurg</em></div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2019</span>
+        <div>
+          <div class="pub-title">A Quantitative Analysis of Online Plastic Surgeon Reviews for Abdominoplasty</div>
+          <div class="pub-meta">Qiu CS, Hockney SM, Turin SY, et al. · <em>Plast Reconstr Surg</em> 143(3):734–742</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2018</span>
+        <div>
+          <div class="pub-title">Beyond 30 Days: A Risk Calculator for Longer Term Outcomes of Prosthetic Breast Reconstruction</div>
+          <div class="pub-meta">Blough JT, Vu MM, Qiu CS, et al. · <em>Plast Reconstr Surg Glob Open</em> 6(12):e2065</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2018</span>
+        <div>
+          <div class="pub-title">The Effect of Implant Type on Nipple Position Geometry and Aesthetics Following Tissue Expander Reconstruction After Nipple Sparing Mastectomy</div>
+          <div class="pub-meta">Dorfman RG, Mioton L, Stone E, Qiu C, et al. · <em>Aesthet Surg J</em> 38(6):605–613</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2018</span>
+        <div>
+          <div class="pub-title">Happy and Unhappy Patients: A Quantitative Analysis of Online Plastic Surgeon Reviews for Breast Augmentation</div>
+          <div class="pub-meta">Dorfman RG, Purnell C, Qiu C, et al. · <em>Plast Reconstr Surg</em> 141(5):663e–673e</div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/28992647/" target="_blank" rel="noopener">
+        <span class="pub-year">2018</span>
+        <div>
+          <div class="pub-title">Surgical Duration Impacts Venous Thromboembolism Risk in Microsurgical Breast Reconstruction</div>
+          <div class="pub-meta">Qiu CS, Jordan SW, Dorfman RG, et al. · <em>J Reconstr Microsurg</em> 34(1):47–58</div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
+
+      <div class="pub-item">
+        <span class="pub-year">2017</span>
+        <div>
+          <div class="pub-title">External Validation of the Breast Reconstruction Risk Assessment Calculator</div>
+          <div class="pub-meta">Khavanin N, Qiu CS, Mlodinow AS, et al. · <em>J Plast Reconstr Aesthet Surg</em> 70(7):876–883</div>
+        </div>
+      </div>
+
+      <a class="pub-item" href="https://arxiv.org/abs/1504.01446" target="_blank" rel="noopener">
+        <span class="pub-year">2015</span>
+        <div>
+          <div class="pub-title">Division by Four</div>
+          <div class="pub-meta">Doyle P, Qiu C · <em>arXiv</em></div>
+        </div>
+        <span class="pub-arrow">→</span>
+      </a>
 
     </div>
   </div>
@@ -495,119 +891,129 @@
 
 <!-- Projects -->
 <section id="projects">
-  <div class="section-inner">
-    <p class="section-label">Projects</p>
-    <h2 class="section-title">Work & Initiatives</h2>
-    <div class="project-grid">
-
-      <div class="project-card">
-        <div class="project-icon">📊</div>
-        <h3>IDR Analytics</h3>
-        <p>
-          Analysis of Federal Independent Dispute Resolution (IDR) payment data
-          for plastic, nerve, and hand surgery — surfacing reimbursement trends
-          across 41,000+ specialty line items.
-        </p>
-        <span class="project-tag">Data</span>
-        <span class="project-tag">Health Policy</span>
-        <a class="project-link" href="https://csqiu.github.io/idr-analytics">→ View dashboard</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-icon">🖐️</div>
-        <h3>[Project Two]</h3>
-        <p>
-          [Describe a clinical initiative, research project, or surgical technique
-          development you've been involved with.]
-        </p>
-        <span class="project-tag">Clinical</span>
-        <a class="project-link" href="#">→ Learn more</a>
-      </div>
-
-      <div class="project-card">
-        <div class="project-icon">🧠</div>
-        <h3>[Project Three]</h3>
-        <p>
-          [Describe another project — a teaching program, quality improvement
-          initiative, or technology you've developed or contributed to.]
-        </p>
-        <span class="project-tag">Education</span>
-        <a class="project-link" href="#">→ Learn more</a>
-      </div>
-
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2 class="section-title reveal" style="margin-bottom: 56px;">Work &amp; <em>Initiatives</em></h2>
+    <div class="project-list reveal">
+      <a class="project-item" href="https://csqiu.github.io/idr-analytics" target="_blank" rel="noopener">
+        <div>
+          <div class="project-index">01 / 03</div>
+          <div class="project-name">IDR<br><em>Analytics</em></div>
+          <div class="project-tags">
+            <span class="project-tag">Data</span>
+            <span class="project-tag">Health Policy</span>
+          </div>
+        </div>
+        <div class="project-right">
+          <p class="project-desc">Analysis of Federal Independent Dispute Resolution payment data for plastic, nerve, and hand surgery — surfacing reimbursement trends across 41,000+ specialty line items.</p>
+          <span class="project-link-text">View dashboard →</span>
+        </div>
+      </a>
+      <a class="project-item" href="#">
+        <div>
+          <div class="project-index">02 / 03</div>
+          <div class="project-name"><em>[Project</em><br>Two]</div>
+          <div class="project-tags"><span class="project-tag">Clinical</span></div>
+        </div>
+        <div class="project-right">
+          <p class="project-desc">[Describe a clinical initiative, research project, or surgical technique development you've been involved with.]</p>
+          <span class="project-link-text">Learn more →</span>
+        </div>
+      </a>
+      <a class="project-item" href="#">
+        <div>
+          <div class="project-index">03 / 03</div>
+          <div class="project-name"><em>[Project</em><br>Three]</div>
+          <div class="project-tags"><span class="project-tag">Education</span></div>
+        </div>
+        <div class="project-right">
+          <p class="project-desc">[Describe another project — a teaching program, quality improvement initiative, or technology you've developed or contributed to.]</p>
+          <span class="project-link-text">Learn more →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- Contact -->
 <section id="contact">
-  <div class="section-inner">
-    <p class="section-label">Contact</p>
-    <h2 class="section-title">Get in Touch</h2>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <h3>Let's connect</h3>
-        <p>
-          For clinical inquiries, research collaborations, speaking engagements,
-          or media requests, please reach out through one of the channels below.
-        </p>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num" style="color:rgba(255,255,255,0.25)">04</span>
+      <div class="section-rule" style="background:rgba(255,255,255,0.08)"></div>
+    </div>
+    <h2 class="section-title reveal" style="color:rgba(255,255,255,0.88); margin-bottom:64px;">Get in <em>Touch</em></h2>
+    <div class="contact-layout reveal">
+      <div>
+        <p class="contact-intro">"For research collaborations, speaking engagements, or clinical inquiries."</p>
         <div class="contact-links">
           <a class="contact-link" href="mailto:your@email.com">
-            <span class="contact-link-icon">✉️</span>
-            <span>your@email.com</span>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-value">your@email.com</span>
           </a>
           <a class="contact-link" href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">
-            <span class="contact-link-icon">🔗</span>
-            <span>LinkedIn</span>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-value">→</span>
           </a>
           <a class="contact-link" href="https://twitter.com/yourhandle" target="_blank" rel="noopener">
-            <span class="contact-link-icon">𝕏</span>
-            <span>@yourhandle</span>
+            <span class="contact-link-label">X / Twitter</span>
+            <span class="contact-link-value">@yourhandle</span>
           </a>
           <a class="contact-link" href="https://scholar.google.com" target="_blank" rel="noopener">
-            <span class="contact-link-icon">🎓</span>
-            <span>Google Scholar</span>
+            <span class="contact-link-label">Google Scholar</span>
+            <span class="contact-link-value">→</span>
           </a>
         </div>
       </div>
       <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div>
+        <div class="form-field">
           <label for="name">Name</label>
           <input id="name" type="text" placeholder="Your name" required>
         </div>
-        <div>
+        <div class="form-field">
           <label for="email">Email</label>
           <input id="email" type="email" placeholder="your@email.com" required>
         </div>
-        <div>
+        <div class="form-field">
           <label for="message">Message</label>
           <textarea id="message" placeholder="How can I help?" required></textarea>
         </div>
-        <button class="btn-primary" type="submit">Send message</button>
+        <button class="btn-submit" type="submit">Send message &nbsp;→</button>
       </form>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2025 Dr. Q · Reconstructive Plastic, Hand & Peripheral Nerve Surgery</p>
+  <p>© 2025 Cecil Qiu, MD</p>
+  <p>Reconstructive Plastic · Hand · Peripheral Nerve Surgery</p>
 </footer>
 
 <script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
   function handleSubmit(e) {
     e.preventDefault();
     const btn = e.target.querySelector('button');
     btn.textContent = 'Sent ✓';
     btn.disabled = true;
-    btn.style.background = '#16a34a';
     e.target.reset();
-    setTimeout(() => {
-      btn.textContent = 'Send message';
-      btn.disabled = false;
-      btn.style.background = '';
-    }, 3000);
+    setTimeout(() => { btn.textContent = 'Send message →'; btn.disabled = false; }, 3000);
   }
 </script>
-
 </body>
 </html>
